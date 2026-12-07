@@ -18,7 +18,7 @@ button {
 
 .chat-entry .entry-bubble {
   background-color: #FCE7F3;
-    color: #514268;
+  color: #514268;
   border-radius: 30px;
   max-width: 50rem;
   min-width: 10rem;
@@ -44,7 +44,6 @@ button {
   margin-right: 0.5rem;
 }
 
-/* Chat bubble arrow styling */
 .chat-entry .entry-bubble::before {
   content: '';
   height: 22px;
@@ -54,7 +53,6 @@ button {
   top: 0;
 }
 
-/* "local" messages are shown on the left side */
 .chat-entry.local {
   text-align: left;
 }

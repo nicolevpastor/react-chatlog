@@ -2,12 +2,6 @@ body {
   background-color: #E0F2FE;
   color: #514268;
 }
-
-
-/* #App {
-  background-color: #87cefa;
-} */
-
 #App header {
   background-color: #C4B5FD;
   color: #514268;
@@ -51,7 +45,6 @@ body {
   margin: 1em
 }
 #heartWidget {
-  /* background-color: #FFF7FC; */
   color: #B65D91;
   font-size: 20px;
   display: block;

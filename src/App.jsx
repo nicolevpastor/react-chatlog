@@ -7,43 +7,35 @@ const App = () => {
 
   const [entries, setEntries] = useState(messages);
 
+  const names = [...new Set(entries.map((entry) => entry.sender))];
+  const localSender = entries[0]?.sender;
   const toggleLike = (entryId) => {
-    const updatedEntries = entries.map((entry) => {
-      if (entry.id === entryId) {
-        return { ...entry, liked: !entry.liked };
-      } else {
+    setEntries((currentEntries) =>
+      currentEntries.map((entry) => {
+        if (entry.id === entryId) {
+          return { ...entry, liked: !entry.liked };
+        }
         return entry;
-      }
-    });
-
-    setEntries(updatedEntries);
+      })
+    );
   };
 
-// set where func counts messages with liked true
-  const countLikes = () => {
-    let count = 0;
-
-    for (const entry of entries) {
-      if (entry.liked) {
-        count += 1;
-      }
-    }
-
-    return count;
-  };
+  const numLikes = entries.filter(entry => entry.liked).length;
 
   return (
     <div id="App">
       <header>
-        <h1>Chat Between Vladimir and Estragon</h1>
+        <h1>Chat Between {names.join(' and ')}</h1>
         <section>
-          <span id="heartWidget">{countLikes()} ❤️s</span>
+          <span id="heartWidget">{numLikes} ❤️s</span>
         </section>
       </header>
       <main>
-        <ChatLog entries={entries} 
-          onEntryLikeToggle={toggleLike} 
-          countLikes={countLikes} />
+        <ChatLog
+          entries={entries}
+          onEntryLikeToggle={toggleLike}
+          localSender={localSender}
+        />
       </main>
     </div>
   );
